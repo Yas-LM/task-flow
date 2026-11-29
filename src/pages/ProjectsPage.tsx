@@ -13,7 +13,7 @@ export function ProjectsPage() {
 
     getProjects()
       .then((data) => active && setProjects(data))
-      .catch(() => active && setError('Impossible de charger les projets. Vérifiez que l’API est démarrée sur le port 3001.'))
+      .catch(() => active && setError('Impossible de charger les projets.'))
       .finally(() => active && setLoading(false))
 
     return () => { active = false }
