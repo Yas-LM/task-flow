@@ -1,0 +1,23 @@
+{
+  "projects": [
+    {
+      "id": "site-esiee",
+      "name": "Refonte site ESIEE-IT",
+      "description": "Nouvelle vitrine pour la rentrée.",
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": "application-bde",
+      "name": "Application mobile BDE",
+      "description": "Billetterie et agenda des soirées étudiantes.",
+      "createdAt": "2026-11-22"
+    }
+  ],
+  "tasks": [
+    { "id": "1", "projectId": "site-esiee", "title": "Maquettes validées", "status": "completed", "priority": "P1" },
+    { "id": "2", "projectId": "site-esiee", "title": "Page formations", "status": "active", "priority": "P1" },
+    { "id": "3", "projectId": "site-esiee", "title": "Formulaire de contact", "status": "todo", "priority": "P2" },
+    { "id": "4", "projectId": "application-bde", "title": "Authentification", "status": "completed", "priority": "P1" },
+    { "id": "5", "projectId": "application-bde", "title": "Page événements", "status": "active", "priority": "P2" }
+  ]
+}

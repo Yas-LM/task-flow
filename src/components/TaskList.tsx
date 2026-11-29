@@ -3,8 +3,8 @@ import { TaskItem } from './TaskItem'
 
 type TaskListProps = {
   tasks: Task[]
-  onCycle: (id: number) => void
-  onRemove: (id: number) => void
+  onCycle: (id: string) => void
+  onRemove: (id: string) => void
 }
 
 export function TaskList({ tasks, onCycle, onRemove }: TaskListProps) {
