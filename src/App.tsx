@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import { Card } from './components/Card'
 import { FilterBar } from './components/FilterBar'
 import { TaskForm } from './components/TaskForm'
 import { TaskList } from './components/TaskList'
 import { nextStatus } from './types'
-import type { Filter, Task } from './types'
+import { useLocalStorage } from './hooks/useLocalStorage'
+import { FocusTimer } from './components/FocusTimer'
+import { ThemeToggle } from './components/ThemeToggle'
+import type { Filter, Priority, Task } from './types'
 
 const initialTasks: Task[] = [
   { id: 1, title: 'Installer Node.js v22', status: 'completed', priority: 'P1' },
@@ -14,7 +17,7 @@ const initialTasks: Task[] = [
 ]
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks)
+  const [tasks, setTasks] = useLocalStorage<Task[]>('taskflow-tasks', initialTasks)
   const [filter, setFilter] = useState<Filter>('all')
 
   const visibleTasks = tasks.filter((task) =>
@@ -22,10 +25,14 @@ function App() {
   )
   const remainingTasks = tasks.filter((task) => task.status !== 'completed').length
 
-  function addTask(title: string) {
+  useEffect(() => {
+    document.title = `(${remainingTasks}) TaskFlow`
+  }, [remainingTasks])
+
+  function addTask(title: string, priority: Priority) {
     setTasks((currentTasks) => [
       ...currentTasks,
-      { id: Date.now(), title, status: 'todo', priority: 'P3' },
+      { id: Date.now(), title, status: 'todo', priority },
     ])
   }
 
@@ -52,8 +59,15 @@ function App() {
           <h1>
             TaskFlow <span>{remainingTasks} restante(s)</span>
           </h1>
-          <FilterBar value={filter} onChange={setFilter} />
+          <div className="header-actions">
+            <ThemeToggle />
+            <FilterBar value={filter} onChange={setFilter} />
+          </div>
         </header>
+
+        <Card title="Concentration">
+          <FocusTimer />
+        </Card>
 
         <Card title="Mes tâches">
           <TaskForm onAdd={addTask} />

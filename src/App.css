@@ -11,6 +11,8 @@
 .task-app {
   width: min(520px, 100%);
   margin: 0 auto;
+  display: grid;
+  gap: 16px;
 }
 
 .app-header {
@@ -18,7 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 0 4px 12px;
+  margin: 0 4px;
 }
 
 .app-header h1 {
@@ -83,7 +85,7 @@
 
 .task-form {
   display: grid;
-  grid-template-columns: 1fr 68px;
+  grid-template-columns: 1fr 100px 68px;
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -114,6 +116,17 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+}
+
+.priority-select {
+  height: 38px;
+  border: 1px solid #dfe6ed;
+  border-radius: 7px;
+  background: #fff;
+  color: #596171;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12px;
 }
 
 .task-form button:disabled {
@@ -245,6 +258,44 @@
   cursor: pointer;
 }
 
+:root[data-theme='dark'] .app-shell {
+  background: #101827;
+}
+
+:root[data-theme='dark'] .task-card,
+:root[data-theme='dark'] .theme-toggle,
+:root[data-theme='dark'] .task-form input,
+:root[data-theme='dark'] .priority-select,
+:root[data-theme='dark'] .task {
+  background: #172337;
+  border-color: #2b3a50;
+}
+
+:root[data-theme='dark'] .task-card,
+:root[data-theme='dark'] .task-title,
+:root[data-theme='dark'] .timer-value,
+:root[data-theme='dark'] .task-form input,
+:root[data-theme='dark'] .priority-select {
+  color: #dce5f2;
+}
+
+:root[data-theme='dark'] .task-card h2,
+:root[data-theme='dark'] .app-header h1 {
+  color: #f4f7fb;
+}
+
+:root[data-theme='dark'] .task,
+:root[data-theme='dark'] .task-form input,
+:root[data-theme='dark'] .priority-select,
+:root[data-theme='dark'] .theme-toggle {
+  border-color: #2b3a50;
+}
+
+:root[data-theme='dark'] .timer-actions button:not(:first-child) {
+  background: #26364d;
+  color: #dce5f2;
+}
+
 .empty-state {
   border: 1px dashed #dde3eb;
   border-radius: 7px;
@@ -287,6 +338,28 @@
 
   .app-header h1 {
     font-size: 22px;
+  }
+
+  .header-actions {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr 88px;
+  }
+
+  .priority-select {
+    grid-column: 1;
+  }
+
+  .task-form button {
+    grid-column: 2;
+  }
+
+  .focus-timer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .filters {
