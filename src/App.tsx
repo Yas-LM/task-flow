@@ -59,17 +59,17 @@ function App() {
           <h1>
             TaskFlow <span>{remainingTasks} restante(s)</span>
           </h1>
-          <div className="header-actions">
-            <ThemeToggle />
-            <FilterBar value={filter} onChange={setFilter} />
-          </div>
+          <ThemeToggle />
         </header>
 
         <Card title="Concentration">
           <FocusTimer />
         </Card>
 
-        <Card title="Mes tâches">
+        <Card
+          title="Mes tâches"
+          actions={<FilterBar value={filter} onChange={setFilter} />}
+        >
           <TaskForm onAdd={addTask} />
           <TaskList
             tasks={visibleTasks}
