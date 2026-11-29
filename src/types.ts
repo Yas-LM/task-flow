@@ -1,23 +1,32 @@
-export type Status = 'todo' | 'active' | 'completed'
+export type TaskStatus = 'todo' | 'active' | 'completed'
 export type Priority = 'P1' | 'P2' | 'P3'
 
 export type Task = {
-  id: number
+  id: string
+  projectId: string
   title: string
-  status: Status
+  status: TaskStatus
   priority: Priority
 }
 
-export type Filter = 'all' | Status
+export type Project = {
+  id: string
+  name: string
+  description: string
+  createdAt?: string
+  tasks?: Task[]
+}
 
-export const statusLabels: Record<Status, string> = {
+export type Filter = 'all' | TaskStatus
+
+export const statusLabels: Record<TaskStatus, string> = {
   todo: 'À faire',
   active: 'En cours',
   completed: 'Terminé',
 }
 
-export function nextStatus(status: Status): Status {
-  const statuses: Record<Status, Status> = {
+export function nextStatus(status: TaskStatus): TaskStatus {
+  const statuses: Record<TaskStatus, TaskStatus> = {
     todo: 'active',
     active: 'completed',
     completed: 'todo',

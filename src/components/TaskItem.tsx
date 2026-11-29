@@ -3,8 +3,8 @@ import type { Task } from '../types'
 
 type TaskItemProps = {
   task: Task
-  onCycle: (id: number) => void
-  onRemove: (id: number) => void
+  onCycle: (id: string) => void
+  onRemove: (id: string) => void
 }
 
 export function TaskItem({ task, onCycle, onRemove }: TaskItemProps) {
