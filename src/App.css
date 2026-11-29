@@ -185,8 +185,8 @@
 }
 
 .status-active {
-  background: #dfeefa;
-  color: #397aa4;
+  background: #fff1bd;
+  color: #9a7400;
 }
 
 .status-completed {
@@ -224,8 +224,8 @@
 }
 
 .priority-p2 {
-  background: #edf6f8;
-  color: #6596a5;
+  background: #fff1bd;
+  color: #9a7400;
 }
 
 .priority-p3 {
