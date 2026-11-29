@@ -1,0 +1,20 @@
+{
+  "projects": [
+    { "id": "site-esiee", "name": "Refonte site ESIEE-IT", "description": "Nouvelle vitrine pour la rentrée.", "createdAt": "2026-11-20" },
+    { "id": "application-bde", "name": "Application mobile BDE", "description": "Billetterie et agenda des soirées étudiantes.", "createdAt": "2026-11-22" },
+    { "id": "fIcoh7PNY-w", "name": "test", "description": "projet de test", "createdAt": "2026-11-29" },
+    { "id": "Gn0UMhrfm8w", "name": "Stage 2027", "description": "test", "createdAt": "2026-11-29" }
+  ],
+  "tasks": [
+    { "id": "1", "projectId": "site-esiee", "title": "Maquettes validées", "status": "completed", "priority": "P1" },
+    { "id": "2", "projectId": "site-esiee", "title": "Page formations", "status": "completed", "priority": "P1" },
+    { "id": "3", "projectId": "site-esiee", "title": "Formulaire de contact", "status": "todo", "priority": "P2" },
+    { "id": "4", "projectId": "application-bde", "title": "Authentification", "status": "completed", "priority": "P1" },
+    { "id": "5", "projectId": "application-bde", "title": "Page événements", "status": "completed", "priority": "P2" },
+    { "id": "SiONz_JpkAA", "projectId": "fIcoh7PNY-w", "title": "test task a faire", "status": "completed", "priority": "P1" },
+    { "id": "rHbhBZgo5h8", "projectId": "fIcoh7PNY-w", "title": "tp 3 a completer", "status": "active", "priority": "P1" },
+    { "id": "SJMuvO_kTVM", "projectId": "Gn0UMhrfm8w", "title": "hello stage", "status": "todo", "priority": "P3" },
+    { "id": "kWVaMGxYacc", "projectId": "Gn0UMhrfm8w", "title": "yassir", "status": "completed", "priority": "P2" },
+    { "id": "Rp8f99opuKE", "projectId": "Gn0UMhrfm8w", "title": "tache principal", "status": "todo", "priority": "P1" }
+  ]
+}
