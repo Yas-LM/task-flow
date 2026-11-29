@@ -11,6 +11,8 @@
 .task-app {
   width: min(520px, 100%);
   margin: 0 auto;
+  display: grid;
+  gap: 16px;
 }
 
 .app-header {
@@ -18,7 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 0 4px 12px;
+  margin: 0 4px;
 }
 
 .app-header h1 {
@@ -35,6 +37,96 @@
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  height: 38px;
+  min-width: 132px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #30343b;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 1px 2px rgba(45, 55, 72, 0.05);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: #9fb4c7;
+  background: #f8fafc;
+}
+
+.theme-toggle:active,
+.timer-actions button:active {
+  transform: translateY(1px);
+}
+
+.focus-timer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timer-value {
+  color: #30343b;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.timer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-actions button {
+  height: 38px;
+  min-width: 112px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #596171;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 1px 2px rgba(45, 55, 72, 0.05);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.timer-actions button:first-child {
+  border-color: #dfe4ec;
+  background: #ffffff;
+  color: #596171;
+}
+
+.timer-actions button:hover {
+  border-color: #9fb4c7;
+  background: #f8fafc;
+}
+
+.timer-actions button:first-child:hover {
+  border-color: #9fb4c7;
+  background: #f8fafc;
+}
+
+.theme-toggle:focus-visible,
+.timer-actions button:focus-visible {
+  outline: 3px solid rgba(121, 183, 201, 0.28);
+  outline-offset: 2px;
 }
 
 .filters {
@@ -70,6 +162,10 @@
 }
 
 .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
@@ -83,7 +179,7 @@
 
 .task-form {
   display: grid;
-  grid-template-columns: 1fr 68px;
+  grid-template-columns: 1fr 100px 68px;
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -114,6 +210,17 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+}
+
+.priority-select {
+  height: 38px;
+  border: 1px solid #dfe6ed;
+  border-radius: 7px;
+  background: #fff;
+  color: #596171;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12px;
 }
 
 .task-form button:disabled {
@@ -245,6 +352,59 @@
   cursor: pointer;
 }
 
+:root[data-theme='dark'] .app-shell {
+  background: #101827;
+}
+
+:root[data-theme='dark'] .task-card,
+:root[data-theme='dark'] .theme-toggle,
+:root[data-theme='dark'] .task-form input,
+:root[data-theme='dark'] .priority-select,
+:root[data-theme='dark'] .task {
+  background: #172337;
+  border-color: #2b3a50;
+}
+
+:root[data-theme='dark'] .task-card,
+:root[data-theme='dark'] .task-title,
+:root[data-theme='dark'] .timer-value,
+:root[data-theme='dark'] .task-form input,
+:root[data-theme='dark'] .priority-select {
+  color: #dce5f2;
+}
+
+:root[data-theme='dark'] .task-card h2,
+:root[data-theme='dark'] .app-header h1 {
+  color: #f4f7fb;
+}
+
+:root[data-theme='dark'] .task,
+:root[data-theme='dark'] .task-form input,
+:root[data-theme='dark'] .priority-select,
+:root[data-theme='dark'] .theme-toggle {
+  border-color: #2b3a50;
+}
+
+:root[data-theme='dark'] .theme-toggle,
+:root[data-theme='dark'] .timer-actions button:not(:first-child) {
+  background: #172337;
+  border-color: #3a4b62;
+  color: #dce5f2;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .theme-toggle:hover,
+:root[data-theme='dark'] .timer-actions button:not(:first-child):hover {
+  background: #20324b;
+  border-color: #55718f;
+}
+
+:root[data-theme='dark'] .timer-actions button:first-child {
+  border-color: #3a4b62;
+  background: #172337;
+  color: #dce5f2;
+}
+
 .empty-state {
   border: 1px dashed #dde3eb;
   border-radius: 7px;
@@ -287,6 +447,40 @@
 
   .app-header h1 {
     font-size: 22px;
+  }
+
+
+  .theme-toggle {
+    min-width: 124px;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr 88px;
+  }
+
+  .priority-select {
+    grid-column: 1;
+  }
+
+  .task-form button {
+    grid-column: 2;
+  }
+
+  .focus-timer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .timer-actions {
+    width: 100%;
+  }
+
+  .timer-actions button {
+    flex: 1;
+  }
+
+  .card-header {
+    align-items: flex-start;
   }
 
   .filters {
