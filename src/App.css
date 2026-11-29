@@ -132,18 +132,51 @@
   padding: 7px 9px;
 }
 
-.task label {
+.task-main {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
+}
+
+.task-title {
+  min-width: 0;
   color: #424854;
+  overflow-wrap: anywhere;
   font-size: 12px;
   font-weight: 650;
 }
 
-.task label span {
-  overflow-wrap: anywhere;
+.task-title.completed {
+  color: #8d96a5;
+  text-decoration: line-through;
+}
+
+.status {
+  min-width: 58px;
+  height: 23px;
+  border: 0;
+  border-radius: 5px;
+  padding: 0 7px;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.status-todo {
+  background: #eef1f5;
+  color: #737d8c;
+}
+
+.status-active {
+  background: #dfeefa;
+  color: #397aa4;
+}
+
+.status-completed {
+  background: #dff3e8;
+  color: #3d8a64;
 }
 
 .task input {
@@ -152,11 +185,6 @@
   margin: 0;
   accent-color: #75b6c5;
   flex: 0 0 auto;
-}
-
-.task.completed label span {
-  color: #8d96a5;
-  text-decoration: line-through;
 }
 
 .task-actions {

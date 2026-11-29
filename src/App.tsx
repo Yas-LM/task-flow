@@ -3,20 +3,21 @@ import type { FormEvent } from 'react'
 import './App.css'
 
 type Priority = 'P1' | 'P2' | 'P3'
+type Status = 'todo' | 'active' | 'completed'
 
 type Task = {
   id: number
   title: string
-  completed: boolean
+  status: Status
   priority: Priority
 }
 
 type Filter = 'all' | 'todo' | 'active' | 'completed'
 
 const initialTasks: Task[] = [
-  { id: 1, title: 'Installer Node.js v22', completed: true, priority: 'P1' },
-  { id: 2, title: 'Lire la doc de useState', completed: false, priority: 'P2' },
-  { id: 3, title: 'Terminer le TP1', completed: false, priority: 'P1' },
+  { id: 1, title: 'Installer Node.js v22', status: 'completed', priority: 'P1' },
+  { id: 2, title: 'Lire la doc de useState', status: 'active', priority: 'P2' },
+  { id: 3, title: 'Terminer le TP1', status: 'todo', priority: 'P1' },
 ]
 
 function App() {
@@ -24,12 +25,10 @@ function App() {
   const [title, setTitle] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
 
-  const remainingTasks = tasks.filter((task) => !task.completed).length
+  const remainingTasks = tasks.filter((task) => task.status !== 'completed').length
   const visibleTasks = tasks.filter((task) => {
-    if (filter === 'todo') return !task.completed
-    if (filter === 'active') return !task.completed
-    if (filter === 'completed') return task.completed
-    return true
+    if (filter === 'all') return true
+    return task.status === filter
   })
 
   function addTask(event: FormEvent<HTMLFormElement>) {
@@ -39,17 +38,30 @@ function App() {
 
     setTasks((currentTasks) => [
       ...currentTasks,
-      { id: Date.now(), title: cleanTitle, completed: false, priority: 'P3' },
+      { id: Date.now(), title: cleanTitle, status: 'todo', priority: 'P3' },
     ])
     setTitle('')
   }
 
-  function toggleTask(id: number) {
+  function cycleStatus(id: number) {
     setTasks((currentTasks) =>
-      currentTasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
+      currentTasks.map((task) => {
+        if (task.id !== id) return task
+
+        const nextStatus: Record<Status, Status> = {
+          todo: 'active',
+          active: 'completed',
+          completed: 'todo',
+        }
+        return { ...task, status: nextStatus[task.status] }
+      }),
     )
+  }
+
+  function statusLabel(status: Status) {
+    if (status === 'todo') return 'À faire'
+    if (status === 'active') return 'En cours'
+    return 'Terminé'
   }
 
   function deleteTask(id: number) {
@@ -104,18 +116,20 @@ function App() {
 
           <ul className="task-list">
             {visibleTasks.map((task) => (
-              <li
-                className={task.completed ? 'task completed' : 'task'}
-                key={task.id}
-              >
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={task.completed}
-                    onChange={() => toggleTask(task.id)}
-                  />
-                  <span>{task.title}</span>
-                </label>
+              <li className="task" key={task.id}>
+                <div className="task-main">
+                  <button
+                    type="button"
+                    className={`status status-${task.status}`}
+                    onClick={() => cycleStatus(task.id)}
+                    title="Changer le statut"
+                  >
+                    {statusLabel(task.status)}
+                  </button>
+                  <span className={task.status === 'completed' ? 'task-title completed' : 'task-title'}>
+                    {task.title}
+                  </span>
+                </div>
 
                 <div className="task-actions">
                   <span className={`priority priority-${task.priority.toLowerCase()}`}>
