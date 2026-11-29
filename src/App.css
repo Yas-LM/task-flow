@@ -69,8 +69,12 @@
   text-align: left;
 }
 
+.card-header {
+  margin-bottom: 12px;
+}
+
 .task-card h2 {
-  margin: 0 0 12px;
+  margin: 0;
   color: #30343b;
   font-size: 18px;
   font-weight: 800;
@@ -110,6 +114,17 @@
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
+}
+
+.task-form button:disabled {
+  background: #c2d6dc;
+  cursor: not-allowed;
+}
+
+.task-error {
+  grid-column: 1 / -1;
+  color: #b84d58;
+  font-size: 11px;
 }
 
 .task-list {
